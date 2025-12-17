@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEADCOUNT BM - AUTO CALCULATOR</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #2c3e50;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        
+        .header h2 {
+            color: #3498db;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .header h3 {
+            color: #e74c3c;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .control-panel {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .control-group {
+            margin-bottom: 10px;
+        }
+        
+        .control-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .control-group input, .control-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            overflow-x: auto;
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            font-size: 18px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 13px;
+        }
+        
+        th, td {
+            padding: 10px 8px;
+            text-align: center;
+            border: 1px solid #ddd;
+            white-space: nowrap;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        tr:hover {
+            background-color: #e8f4fc;
+        }
+        
+        input {
+            padding: 6px 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+            font-size: 13px;
+            text-align: center;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-print {
+            background-color: #27ae60;
+        }
+        
+        .btn-print:hover {
+            background-color: #219653;
+        }
+        
+        .btn-calculate {
+            background-color: #9b59b6;
+        }
+        
+        .btn-calculate:hover {
+            background-color: #8e44ad;
+        }
+        
+        .btn-reset {
+            background-color: #e74c3c;
+        }
+        
+        .btn-reset:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .instructions {
+            background-color: #fffde7;
+            border-left: 5px solid #f1c40f;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 13px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #7f8c8d;
+            font-size: 12px;
+        }
+        
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            font-size: 12px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            margin-right: 5px;
+            border-radius: 3px;
+        }
+        
+        .markah-input {
+            font-weight: bold;
+        }
+        
+        .grade-Aplus { background-color: #2ecc71; color: white; }
+        .grade-A { background-color: #3498db; color: white; }
+        .grade-Aminus { background-color: #1abc9c; color: white; }
+        .grade-Bplus { background-color: #9b59b6; color: white; }
+        .grade-B { background-color: #34495e; color: white; }
+        .grade-Cplus { background-color: #f1c40f; color: #333; }
+        .grade-C { background-color: #e67e22; color: white; }
+        .grade-Cminus { background-color: #d35400; color: white; }
+        .grade-D { background-color: #e74c3c; color: white; }
+        .grade-E { background-color: #c0392b; color: white; }
+        .grade-F { background-color: #7f8c8d; color: white; }
+        
+        .etr-good { background-color: #d4edda; color: #155724; }
+        .tov-good { background-color: #d1ecf1; color: #0c5460; }
+        .otr-good { background-color: #d1f2eb; color: #0e6251; }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SJK(C) PEI HUA - HEADCOUNT BAHASA MALAYSIA</h1>
+            <h2>PEPERIKSAAN AKHIR TAHUN 2025</h2>
+            <h3>AUTO-CALCULATOR ETR, TOV, OTR</h3>
+        </div>
+        
+        <div class="control-panel no-print">
+            <div class="control-group">
+                <label for="selectClass">PILIH KELAS:</label>
+                <select id="selectClass" onchange="loadClassData()">
+                    <option value="">-- Pilih Kelas --</option>
+                    <option value="1M">1M - 一德 / 1 MULIA</option>
+                    <option value="1S">1S - 一礼 / 1 SOPAN</option>
+                    <option value="2M">2M - 二德 / 2 MULIA</option>
+                    <option value="2S">2S - 二礼 / 2 SOPAN</option>
+                    <option value="3M">3M - 三德 / 3 MULIA</option>
+                    <option value="3S">3S - 三礼 / 3 SOPAN</option>
+                    <option value="4M">4M - 四德 / 4 MULIA</option>
+                    <option value="4S">4S - 四礼 / 4 SOPAN</option>
+                    <option value="5M">5M - 五德 / 5 MULIA</option>
+                    <option value="5S">5S - 五礼 / 5 SOPAN</option>
+                    <option value="5I">5I - 五智 / 5 INTELEK</option>
+                    <option value="6M">6M - 六德 / 6 MULIA</option>
+                    <option value="6S">6S - 六礼 / 6 SOPAN</option>
+                    <option value="6I">6I - 六智 / 6 INTELEK</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="teacherName">GURU BM:</label>
+                <input type="text" id="teacherName" placeholder="Nama Guru BM">
+            </div>
+            
+            <div class="control-group">
+                <label for="examDate">TARIKH PEPERIKSAAN:</label>
+                <input type="date" id="examDate">
+            </div>
+            
+            <div class="control-group">
+                <label for="targetMark">TARGET MARKAH (TOV):</label>
+                <input type="number" id="targetMark" value="60" min="0" max="100">
+            </div>
+        </div>
+        
+        <div class="instructions no-print">
+            <strong>ARAHAN PENGGUNAAN:</strong>
+            <ol>
+                <li>Pilih kelas dari dropdown</li>
+                <li>Senarai nama murid akan auto-load</li>
+                <li>Isi markah peperiksaan untuk setiap murid</li>
+                <li>ETR, TOV, OTR akan auto-kira</li>
+                <li>Klik "Kira Semua Statistik" untuk update</li>
+                <li>Gunakan "Cetak/PDF" untuk cetak laporan</li>
+            </ol>
+            <div class="legend">
+                <div class="legend-item"><div class="legend-color" style="background-color: #d4edda;"></div> ETR = Mencapai Target</div>
+                <div class="legend-item"><div class="legend-color" style="background-color: #d1ecf1;"></div> TOV = Mencapai Target</div>
+                <div class="legend-item"><div class="legend-color" style="background-color: #d1f2eb;"></div> OTR = Mencapai Target</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3 class="section-title">SENARAI MURID DAN PENGIRAAN MARKAH</h3>
+            <div id="classInfo" style="margin-bottom: 15px; font-weight: bold; color: #2c3e50;"></div>
+            
+            <table id="marksTable">
+                <thead>
+                    <tr>
+                        <th width="3%">No.</th>
+                        <th width="15%">Nama Murid</th>
+                        <th width="10%">Markah Ujian</th>
+                        <th width="8%">Gred</th>
+                        <th width="10%">ETR<br><small>(≥50)</small></th>
+                        <th width="10%">TOV<br><small>(≥Target)</small></th>
+                        <th width="10%">OTR<br><small>(≥70)</small></th>
+                        <th width="8%">Status</th>
+                        <th width="16%">Catatan</th>
+                    </tr>
+                </thead>
+                <tbody id="marksTableBody">
+                    <!-- Data akan diisi secara automatik -->
+                </tbody>
+            </table>
+            
+            <div class="btn-container no-print">
+                <button class="btn btn-calculate" onclick="calculateAllStatistics()">🧮 Kira Semua Statistik</button>
+                <button class="btn" onclick="autoFillTestMarks()">🎲 Auto Fill Test Marks</button>
+                <button class="btn btn-reset" onclick="resetMarks()">🗑️ Reset Markah</button>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3 class="section-title">STATISTIK KELAS</h3>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-value" id="statTotalStudents">0</div>
+                    <div class="stat-label">JUMLAH MURID</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="statAverage">0.00</div>
+                    <div class="stat-label">PURATA MARKAH</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="statHighest">0</div>
+                    <div class="stat-label">MARKAH TERTINGGI</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="statLowest">0</div>
+                    <div class="stat-label">MARKAH TERENDAH</div>
+                </div>
+            </div>
+            
+            <div class="stats-grid" style="margin-top: 15px;">
+                <div class="stat-box">
+                    <div class="stat-value" id="statETR">0%</div>
+                    <div class="stat-label">ETR (≥50)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="statTOV">0%</div>
+                    <div class="stat-label">TOV (≥Target)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="statOTR">0%</div>
+                    <div class="stat-label">OTR (≥70)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="statPassRate">0%</div>
+                    <div class="stat-label">PERATUS LULUS</div>
+                </div>
+            </div>
+            
+            <h4 style="margin-top: 20px;">TABURAN GRED</h4>
+            <table style="margin-top: 10px;">
+                <thead>
+                    <tr>
+                        <th>Gred</th>
+                        <th>Bilangan</th>
+                        <th>Peratus</th>
+                        <th>Gred</th>
+                        <th>Bilangan</th>
+                        <th>Peratus</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>A+</strong></td>
+                        <td><span id="countAplus">0</span></td>
+                        <td><span id="percentAplus">0%</span></td>
+                        <td><strong>C+</strong></td>
+                        <td><span id="countCplus">0</span></td>
+                        <td><span id="percentCplus">0%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>A</strong></td>
+                        <td><span id="countA">0</span></td>
+                        <td><span id="percentA">0%</span></td>
+                        <td><strong>C</strong></td>
+                        <td><span id="countC">0</span></td>
+                        <td><span id="percentC">0%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>A-</strong></td>
+                        <td><span id="countAminus">0</span></td>
+                        <td><span id="percentAminus">0%</span></td>
+                        <td><strong>C-</strong></td>
+                        <td><span id="countCminus">0</span></td>
+                        <td><span id="percentCminus">0%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>B+</strong></td>
+                        <td><span id="countBplus">0</span></td>
+                        <td><span id="percentBplus">0%</span></td>
+                        <td><strong>D</strong></td>
+                        <td><span id="countD">0</span></td>
+                        <td><span id="percentD">0%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>B</strong></td>
+                        <td><span id="countB">0</span></td>
+                        <td><span id="percentB">0%</span></td>
+                        <td><strong>E</strong></td>
+                        <td><span id="countE">0</span></td>
+                        <td><span id="percentE">0%</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="3"></td>
+                        <td><strong>F</strong></td>
+                        <td><span id="countF">0</span></td>
+                        <td><span id="percentF">0%</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="section no-print">
+            <h3 class="section-title">ANALISIS PENCAPAIAN</h3>
+            <div style="margin-bottom: 15px;">
+                <strong>Pencapaian Terbaik:</strong>
+                <textarea id="bestAchievement" rows="2" placeholder="Nyatakan pencapaian terbaik kelas..." style="width: 100%; margin-top: 5px;"></textarea>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <strong>Kelemahan Utama:</strong>
+                <textarea id="mainWeakness" rows="2" placeholder="Nyatakan kelemahan utama..." style="width: 100%; margin-top: 5px;"></textarea>
+            </div>
+            <div>
+                <strong>Cadangan Intervensi:</strong>
+                <textarea id="intervention" rows="3" placeholder="Cadangan program pemulihan/intervensi..." style="width: 100%; margin-top: 5px;"></textarea>
+            </div>
+        </div>
+        
+        <div class="btn-container no-print">
+            <button class="btn btn-print" onclick="printReport()">🖨️ Cetak / PDF</button>
+            <button class="btn" onclick="saveData()">💾 Simpan Data</button>
+            <button class="btn" onclick="exportToExcel()">📊 Export ke Excel</button>
+            <button class="btn btn-reset" onclick="resetAll()">🔄 Reset Semua</button>
+        </div>
+        
+        <div class="footer">
+            <p>SJK(C) Pei Hua - Headcount BM Auto Calculator 2025</p>
+            <p>Dibangunkan Khas untuk Guru Bahasa Malaysia</p>
+        </div>
+    </div>
+
+    <script>
+        // DATA KELAS DARI EXCEL ANDA - SEMUA KELAS DIMASUKKAN
+        const classData = {
+            "1M": {
+                className: "1M - 一德 / 1 MULIA",
+                classTeacher: "刘钰蕙师 HAW YEE HUEI",
+                students: [
+                    "AGNES LEE NING XIN (李宁馨)",
+                    "CHAN SIN ZE (陈昕泽)",
+                    "CHIANG YI THERN (张艺腾)",
+                    "CHONG JUN YI (钟俊逸)",
+                    "CLARA HOONG HUI MING (洪惠茗)",
+                    "GOH JIA YOU (伍家佑)",
+                    "HOO MIN YU (何敏瑜)",
+                    "JANICE NG SZE NENG (黄诗寕)",
+                    "KEIRA CHOO YI XIN (朱奕欣)",
+                    "KOO KIAN HEE (邱健喜)",
+                    "KYLIE CHOO YI QING (朱奕晴)",
+                    "LAM YI QING (蓝依晴)",
+                    "LEE SING KET (李胜杰)",
+                    "LEE YOU RONG (李宥蓉)",
+                    "LEONG KING MUN (梁景文)",
+                    "LEW ZHI XING (刘芷杏)",
+                    "MAH JIE NING (马婕宁)",
+                    "MATEO CHEN JIN TEN (曾晋天)",
+                    "PANG YI TING (彭亿婷)",
+                    "SEOW SHU QING (萧舒晴)",
+                    "SHAMANAN A/L KANAGASEKARAN (莎玛南)",
+                    "TAN MUN LOONG (陈文隆)",
+                    "TEH KAI QIN (郑凱懃)",
+                    "TENG YU JACK (邓宇捷)",
+                    "WANG CHEN XUAN (黄晨瑄)",
+                    "WONG ZEE TUNG (黄梓橦)",
+                    "YOONG ZI LI (杨子立)"
+                ]
+            },
+            "1S": {
+                className: "1S - 一礼 / 1 SOPAN",
+                classTeacher: "李佳轩师 LEE JIA XING",
+                students: [
+                    "AUDREY LEE NING (李宁)",
+                    "CELINE CHIN (曾翊恙)",
+                    "CHEONG KAI JUN (张炌駿)",
+                    "CHIH YONG FU (徐永)",
+                    "CHIN VIN HUI (陈颖卉)",
+                    "CHONG MEI SIM (张美芯)",
+                    "ER JIA KAI (余嘉凯)",
+                    "GOAY CHENSY (倪晨晞)",
+                    "HAW ZHE KAI (刘哲愷)",
+                    "HU YAN XI (许妍熙)",
+                    "JEANNIS LO KAI XUAN (罗凱渲)",
+                    "KOH YAN XIN (邱妍芯)",
+                    "LAM QIAN YI (林芊妤)",
+                    "LEE KEE WEE (李柯涠)",
+                    "LEE YU CHEN (李雨晨)",
+                    "LEE ZI QIN (李梓沁)",
+                    "LIM TZE MOR (林子墨)",
+                    "LOKE YU XUAN (陆渝鍹)",
+                    "MAH YENNY (马悦倪)",
+                    "NG QI HAO (黄琦豪)",
+                    "SEE ZILING (徐梓凌)",
+                    "TAN KAI BIN (陈凯斌)",
+                    "TARYN CHONG YEE XIN (张艺芯)",
+                    "WAN WEI NING (尹琟甯)",
+                    "WONG JIA XUAN (黄嘉諠)",
+                    "WONG ZHENG SHEN (黄钲砷)"
+                ]
+            },
+            "2M": {
+                className: "2M - 二德 / 2 MULIA",
+                classTeacher: "杨淑仪师 YONG SOOK YEE",
+                students: [
+                    "BOK JUN YANG (莫畯扬)",
+                    "CHAI CHAN XUAN (蔡承轩)",
+                    "CHAN EE KAI (张育愷)",
+                    "CHEN JUN YAN (陈俊言)",
+                    "CHIN XUAN RING (陈宣霖)",
+                    "CHUNG YUTONG (钟雨彤)",
+                    "CLARICE CRAIG CHONG YU YEN (张语嫣)",
+                    "CRISTAL CHAN SZE HUI (陈诗慧)",
+                    "CYNDY CHIN (陈芯仪)",
+                    "EMILY LIM ZHI SIM (林子欣)",
+                    "FREYA CHONG MUN HEI (钟玟曦)",
+                    "JADELYN AWA SI YAN (欧思妍)",
+                    "JAYDEN YAP YI XIANG (叶宇翔)",
+                    "JONATHAN CHEE MUN SHIN (徐文胜)",
+                    "KAYLEE TENG XIN YAN (郑芯妍)",
+                    "KRYANNE NG KAY QINN (黄塏晴)",
+                    "LEE JUN HONG (李俊宏)",
+                    "LEE WEN XIN (李温芯)",
+                    "LIEW ZEN KHYE (刘城愷)",
+                    "LU YU XUAN (卢俞瑄)",
+                    "ONG HONG PIOW (王鸿标)",
+                    "SEH REI MIN (徐瑞敏)",
+                    "SIE ZI QIAN (史子谦)",
+                    "SIM LIT JIA (沈立家)",
+                    "SIOW TIEN HAN (萧天瀚)",
+                    "TAN KAI XUN (陈垲勋)",
+                    "TAN WAYNN (陈诺)",
+                    "THAM ZHI YINN (谭芷颖)",
+                    "WONG KAH MUN (黄鉫雯)",
+                    "WONG YU HAO (王昱皓)",
+                    "YEAP KAR RUI (叶稼芮)"
+                ]
+            },
+            "2S": {
+                className: "2S - 二礼 / 2 SOPAN",
+                classTeacher: "沈静怡师 SIM JING YEE",
+                students: [
+                    "AZRA HUMAIRA BINTI MOHAMAD HAFIZ (乌麦拉)",
+                    "CHEN CHENG MAN (曾清雯)",
+                    "CHONG ZI QUAN (张子权)",
+                    "ERNEST NG JING ZHE (黄靖哲)",
+                    "HANISAH BINTI MUHAMMAD DANIEL (哈尼莎)",
+                    "HUANG XIN YUE (黄鑫玥)",
+                    "IAN WOO CHEOK YIN (吴卓耘)",
+                    "JANICE LAW SIN YEE (林芯仪)",
+                    "JAYDEN LIM CHENG HAO (林晟皓)",
+                    "JOENAS SIOW YAO XUAN (萧耀轩)",
+                    "JONATHAN NG KING MING (黄庆铭)",
+                    "LAYLA REANNA BINTI ABDULLAH (嫘菈)",
+                    "LEE JYA HUEY (李嘉慧)",
+                    "LEE RUI TONG (李蕊彤)",
+                    "LEE XIN ROU (李馨柔)",
+                    "LIM XIN YI (林欣怡)",
+                    "LO LI CHEN (罗立宸)",
+                    "LOW KAH LOK (劳家乐)",
+                    "NUR AISYAH (爱莎)",
+                    "RHEA RAAJ KAUR A/P BALJINDER SINGH (丽娅)",
+                    "SANG JIA MEI (城佳美)",
+                    "TEO QIU YAN (张巧彦)",
+                    "THOMAS LEE XEN LOONG (李显龙)",
+                    "WONG JIN HAN (黄靖涵)",
+                    "CHIN YONG XIN (陈咏欣)"
+                ]
+            },
+            "3M": {
+                className: "3M - 三德 / 3 MULIA",
+                classTeacher: "颜观箐师 GAN KUAN CHING",
+                students: [
+                    "ALVIN TIN ZI KANG (田梓康)",
+                    "BOEY XIU NING (梅琇甯)",
+                    "CHEOK KE YUU (石可妤)",
+                    "CHIA JUN HAU (谢俊豪)",
+                    "CHONG CHEN XIN (张宸欣)",
+                    "CHONG JIA YU (曹嘉妤)",
+                    "CHONG YONG JACK (庄詠杰)",
+                    "FOO JIA XUAN (傅嘉萱)",
+                    "FOR XIN YU (贺欣瑜)",
+                    "GRAYSON TAN JIN XUAN (陈敬玹)",
+                    "JAVIER CHIN HONG RUI (陈泓睿)",
+                    "JAYDEN YAM ZI FENG (严子峰)",
+                    "JUCAS LO KAI ZHE (罗凯泽)",
+                    "KHOH SHU WEI (许舒炜)",
+                    "KHU SONG CHEN (许颂晨)",
+                    "LEE WEI FENG (李伟丰)",
+                    "LEE YO (李悠)",
+                    "LEE ZHI KUAN (李志宽)",
+                    "LEW YI XUAN (刘亦瑄)",
+                    "LIM XIN LING (林欣琳)",
+                    "LIM XIN YEE (林欣怡)",
+                    "LOUIS GOH TUNG CHENG (吴堂诚)",
+                    "LOW XIN YEN (劳芯妍)",
+                    "MA XUAN YING (马萱颖)",
+                    "MAH HAO SHEN (马皓晨)",
+                    "MEGAN CHONG KAR EE (钟嘉谊)",
+                    "NEO CHEW BO HENG (赵亿桁)",
+                    "NG GUNG LIANG (黄功量)",
+                    "PHOO SZE YING (浦思颖)",
+                    "SIE XIN RU (史芯茹)",
+                    "SYNIE LOI YI FEI (雷翊菲)",
+                    "TAKESHI KOW ZI XIANG (邱梓祥)",
+                    "TAN QIANHOOI (陈芊卉)",
+                    "TEO RUI MIN (张睿珉)",
+                    "WAN JIA HAO (尹枷皓)",
+                    "WONG JING ROU (王瀞葇)",
+                    "WONG RUI XIN (黄瑞欣)",
+                    "WONG YAO BIN (黄耀彬)",
+                    "YAP YU YANG (叶宇阳)"
+                ]
+            },
+            "3S": {
+                className: "3S - 三礼 / 3 SOPAN",
+                classTeacher: "杨媛宸师 YONG KIM CHIN",
+                students: [
+                    "ADELYN KUAH CHEN HUI (郭宸慧)",
+                    "ANGELA LIM HUI XIN (林慧欣)",
+                    "BRANDON CHONG ZHEN YU (钟鉦淯)",
+                    "CHAN SEE YING (陈思颖)",
+                    "CHEW KHAI YANG (庄凯杨)",
+                    "CHONG ZHI HONG (张子康)",
+                    "CHOO HUI FEN (朱惠汾)",
+                    "CHUA YUAN YAN (蔡远言)",
+                    "DAISY PANG WEI WEI (彭玮维)",
+                    "GISSELLE SOO (苏洁雅)",
+                    "HAIRUL BAYU PRAMANA (海入)",
+                    "HANNAH TEE ZI QIN (郑芷晴)",
+                    "HEE JAY XUAN (丘芷瑄)",
+                    "HELIOS CHEW ZHENG HONG (周政弘)",
+                    "HIMZ CHIH ZHI HIM (徐智谦)",
+                    "ISAAC CHARLSTON GELVEN CHATTERTON (艾萨)",
+                    "JOY WONG ZHI QING (王芷晴)",
+                    "JULIUS LEE ZHE HENG (李智恒)",
+                    "LAM HONG XIN (林泓昕)",
+                    "LEE XIN CHEN (李鑫梣)",
+                    "LIM ZHI JUN (林郅竣)",
+                    "LOKE JING XIN (陆儆芯)",
+                    "MIKE LEE GA XENG (李嘉诚)",
+                    "MIOW HOU KIEN (缪豪健)",
+                    "NG WEI LING (黄伟菱)",
+                    "OOI JIN KAI (黄靖凯)",
+                    "PANG JING KAI (彭敬凯)",
+                    "TAN GUAN YI (陈冠亦)",
+                    "TEE YU XIN (池羽心)",
+                    "TENG WEI QI (陈韦琪)",
+                    "TOK SHAUN YANG (卓项洋)",
+                    "VANNIS ONG YOO-ER (王悦爾)",
+                    "YEW QI HAO (尤齐浩)",
+                    "TAN LING WEI (陈凌微)"
+                ]
+            },
+            "4M": {
+                className: "4M - 四德 / 4 MULIA",
+                classTeacher: "尹玉英师 WAN YOKE YIN",
+                students: [
+                    "AW JUN LE (欧俊乐)",
+                    "BERNICE ONG QII ENN (王琦恩)",
+                    "CHAI YU CENT (蔡宇羡)",
+                    "CHEN YING SHAN (陈盈杉)",
+                    "CHIANG YI FAN (张艺钒)",
+                    "CHIN KIM ZE (陈金盛)",
+                    "CHIN VIN JO (陈颖柔)",
+                    "CHONG SEAN JACK (钟昇桀)",
+                    "DILLON LEE (李恩浩)",
+                    "GOH JIA LE (伍家乐)",
+                    "I GUSTI AGUNG LIM JAYDEN (林佳乐)",
+                    "IRIS YAM ZHI QI (任紫淇)",
+                    "JEREMY LEE JIE RUI (李劼叡)",
+                    "KONG ZHI HONG (邝梓竤)",
+                    "LAI ZI HAO (赖梓昊)",
+                    "LEE QIN ROU (李沁柔)",
+                    "LIEW MING HIM (刘明谦)",
+                    "LIEW XIN TUNG (刘芯彤)",
+                    "LIEW ZHI QING (廖芷晴)",
+                    "LYNETTE TAN XUN EN (陈暄蒽)",
+                    "MA EUN NING (马筠甯)",
+                    "PHANG TZE QIAN (彭智谦)",
+                    "PHOO WAI YEAP (浦伟业)",
+                    "SEOW JING HANG (萧敬衡)",
+                    "SIOW KAI WEY (萧恺蔚)",
+                    "SOON JIA YI (孙嘉谊)",
+                    "TAN QIANYIE (陈芊亦)",
+                    "THAM HAO XUAN (谭浩轩)",
+                    "TONG HAO YUAN (汤浩远)",
+                    "WAN WAI KEAT (尹韦杰)",
+                    "WESLEY NG WEI HIN (黄伟兴)",
+                    "WONG ZEE LYNN (黄梓琳)",
+                    "WOON ZI QING (温芷晴)",
+                    "YEE JUN KIT (余俊杰)",
+                    "YEE ZONG CEN (余倧葲)",
+                    "YEE ZONG WEI (余倧葳)",
+                    "YILDIZ LEE YI XIN (李一心)",
+                    "YONG MING SHUN (杨茗舜)"
+                ]
+            },
+            "4S": {
+                className: "4S - 四礼 / 4 SOPAN",
+                classTeacher: "郑颖乐师 TEE YING LE",
+                students: [
+                    "BRITTANY LIM MON XI (林梦希)",
+                    "CASPER YEE JUN YANG (余俊扬)",
+                    "CAZANDREA TASHI LINGHAM (叶亭萱)",
+                    "CELYNE LAI CHEN SIN (黎晨星)",
+                    "CHAI ZI HAO (谢子豪)",
+                    "CHAY YU YANG (谢喻仰)",
+                    "CHEE SHENG FENG (徐聖峰)",
+                    "CHIN YEN KANG (陈彦康)",
+                    "CHONG XIN TONG (钟欣彤)",
+                    "CHONG YU HONG (张宇宏)",
+                    "CHOO HUI YUAN (朱惠缘)",
+                    "CYRUS WOO CHEOK YONG (吴卓阳)",
+                    "KOO KIAN THONG (邱健栋)",
+                    "LAM CARZEN (蓝茄靖)",
+                    "LEE HUEY YING (吕慧盈)",
+                    "LIM JING WEN (林静雯)",
+                    "OWEN CHIH ZHI XUAN (徐子轩)",
+                    "PANG ZHI YUEN (彭之言)",
+                    "PUA MING FENG (潘茗峰)",
+                    "RACHEL SOO (苏芮秋)",
+                    "TEE KAI DIT (郑凯迪)",
+                    "TERRENCE CHEOK LI QIAN (卓立谦)",
+                    "THEODORE WESLEY LOW DE HONG (刘德宏)",
+                    "WAN ZI XUAN (尹紫瑄)",
+                    "WONG HONG SHENG (黄泓升)",
+                    "WONG JIE (黄捷)",
+                    "WONG KAH YAN (黄鉫茵)",
+                    "WONG YU HENG (黄宇珩)",
+                    "WONG YU ZHE (王宇哲)",
+                    "WONG ZI HERNG (黄子恒)",
+                    "YAP SAI KIT (叶世杰)"
+                ]
+            },
+            "5M": {
+                className: "5M - 五德 / 5 MULIA",
+                classTeacher: "叶慧丝师 YAP FIE SZE",
+                students: [
+                    "ANG PEI QIAN (洪佩謙)",
+                    "CAROLINE CHARMINE CHATTERTON (善儿)",
+                    "CHA KAI XIN (谢凯鈊)",
+                    "CHARLOTTE LEE ZI XUN (李子薰)",
+                    "FREEMEN TAN JIN HIN (陈敬轩)",
+                    "GOH XIN TIAN (吴芯恬)",
+                    "JABIL ELYAS ZABIR (贾比礼)",
+                    "JESS YAP KAH HEI (叶家希)",
+                    "JUNIUS WONG TING YAO (王廷耀)",
+                    "JUVYNN LO XUE MINT (罗雪敏)",
+                    "KAYDEN NG KAY CHEN (黄塏程)",
+                    "KONG XUAN TONG (管璇彤)",
+                    "KONG ZHI YING (邝芷莹)",
+                    "LEE PEI ZHI (李旆芝)",
+                    "LEE YU CHEN (李语晨)",
+                    "LENGNART GOH TUNG KAI (吴堂恺)",
+                    "LEW YI EN (刘亦恩)",
+                    "LIM HERN JO (林恒州)",
+                    "MAH KAI FENG (马凯枫)",
+                    "MAH WEN XUAN (马玟萱)",
+                    "NANA WOO CHEOK YAN (吴卓芯)",
+                    "NG GUNG YIT (黄功渝)",
+                    "PANG JIN XI (彭靖熙)",
+                    "PHUA YONG XUAN (潘湧轩)",
+                    "SIM CHOR YIU (沈楚瑶)",
+                    "SIOW TIEN HAU (萧天浩)",
+                    "TAN ZE YU (陈则宇)",
+                    "TEE YU JIE (郑宇杰)",
+                    "TEH ZHI HAN (郑芷娢)",
+                    "TEK YI LING (郑宜伶)",
+                    "THAM JING HUI (谭静慧)",
+                    "TIN XIANG YU (田翔宇)",
+                    "WILSON ONG WEI SHEN (王威森)",
+                    "YAP JIA HENG (叶佳恒)",
+                    "YEH JIA QIAN (叶嘉宸)",
+                    "YEW QI XIAN (尤齐贤)"
+                ]
+            },
+            "5S": {
+                className: "5S - 五礼 / 5 SOPAN",
+                classTeacher: "黄淑芬师 WONG SOOK HOON",
+                students: [
+                    "ANG JIAN HE (洪健訸)",
+                    "BHAAVESH SUTHARSANAN (芭纬仕)",
+                    "BHAVISHA SUTHARSANAN (芭纬莎)",
+                    "CHAN CHI YIN (陈芷妍)",
+                    "CHEAH HENG NI (谢欣倪)",
+                    "CHIN JING LING (陈晶琳)",
+                    "EEXANNE NG SIOW XUAN (黄筱媗)",
+                    "GOH ZEN HAN (吴承翰)",
+                    "GURLEEN RAJ KAUR (古林)",
+                    "KHONG EURAY (邝游睿)",
+                    "KHOR KAIEE (许凯尔)",
+                    "LEE ARN QIE (李安娸)",
+                    "LEE MING XUAN (李明轩)",
+                    "LEE WAN ZHEN (李宛珍)",
+                    "LIM JUN HONG (林俊宏)",
+                    "LIM XING HUI (林杏蕙)",
+                    "MARCUS YEE CHUNG SHEN (余騌貹)",
+                    "NG QI KIAN (黄琦健)",
+                    "OLIVIA PANG WEI XIN (彭玮欣)",
+                    "SION CHUEN VIN (萧骏荣)",
+                    "TAN CARLSON (陈宗炫)",
+                    "TAN YUAN BIN (陈元斌)",
+                    "THAM LOK HIN (谭乐轩)",
+                    "WONG XUAN YUAN (黄信言)",
+                    "WONG ZHI XUAN (黄芷萱)",
+                    "YAM ZHI QING (严芷晴)",
+                    "YEOH WEN MING (杨纹铭)"
+                ]
+            },
+            "5I": {
+                className: "5I - 五智 / 5 INTELEK",
+                classTeacher: "李璧婷师 LEE BEE TEEN",
+                students: [
+                    "ALDEN ANG CHENG YEW (洪千祐)",
+                    "ANDREW TAM LEEHOM (譚理霟)",
+                    "BEVIS LEE ZI YAN (利子言)",
+                    "CHONG JING XUAN (钟瀞萱)",
+                    "CHOONG ZILING (钟沚伶)",
+                    "ER JIA WENG (余嘉荣)",
+                    "HADDON LAI CHEN YUN (黎晨允)",
+                    "HO YI XIN (何漪芯)",
+                    "JAYNISS CHEE YEE XUAN (徐苡轩)",
+                    "KENDRICK LEE WEI MING (李伟铭)",
+                    "LAI YU JET (赖羽喆)",
+                    "LAM CHIN LONG (蓝正龙)",
+                    "LEE YII XUAN (李翊萱)",
+                    "LEE YOONG KANG (李勇康)",
+                    "LEW HUI YU (刘蕙瑜)",
+                    "LIM ZHI QI (林芷琪)",
+                    "LOW KE XUAN (罗苛瑄)",
+                    "NATHANAEL LIM JIA QIAN (林迦谦)",
+                    "RIYAZ IMAAN BIN MOHD HAFIZ (礼亚斯)",
+                    "SIM SHI LE (沈诗乐)",
+                    "SNOWY CHEW ZI NUO (周梓鍩)",
+                    "SOONG ZHI YAN (宋芷妍)",
+                    "TYRUS CHUA YUAN ZHE (蔡远哲)",
+                    "VICTORIA NG XIU FANG (黄秀芳)",
+                    "WILLIAM TAN WEI LIM (陈韦霖)"
+                ]
+            },
+            "6M": {
+                className: "6M - 六德 / 6 MULIA",
+                classTeacher: "杨美菁师 YONG MEI CHIN",
+                students: [
+                    "ANITA CHEN (陈亮羽)",
+                    "ARYA ALESSIA (郑美杉)",
+                    "CHAN ZI YU (陈芷瑜)",
+                    "CHEN WAI THUNG (曾炜彤)",
+                    "CHEVONNE POK XIN YEN (卜芯妍)",
+                    "CHOI MAY YING (蔡美莹)",
+                    "CHONG CASSYE (张凯熙)",
+                    "CHONG TZE WEI (张子唯)",
+                    "CHOO JIA HUI (朱嘉慧)",
+                    "CHOW YU HING (周鈺卿)",
+                    "CHUAN TRIXIE (张珈僖)",
+                    "ELINA ONG HUI YI (王卉颐)",
+                    "HEE HENG YOW (丘恒语)",
+                    "HU KE XUAN (许可宣)",
+                    "JABIL ALI ZABIR BIN ABDULLAH (贾比尔)",
+                    "JAYDEN OOI JING HAO (黄敬皓)",
+                    "KHU SONG JYE (许颂洁)",
+                    "LEE JIA QI (李嘉琪)",
+                    "LEE QIAN HUI (李芊慧)",
+                    "LEE YEE JIN (李宜晋)",
+                    "LIM ZHEN FUNG (林镇峰)",
+                    "LUEE JIA HUI (吕佳慧)",
+                    "NG MIN ZHI (黄敏智)",
+                    "OH EU MING (胡佑铭)",
+                    "PANN JYE EE (潘婕雨)",
+                    "PATTINSON LEONG (梁皞亭)",
+                    "PUA ZHI QIN (潘芷芹)",
+                    "SIOW YI QING (萧逸晴)",
+                    "TAM KAI HENG (譚楷恒)",
+                    "TAN KENN (陈恳)",
+                    "TAN YAN HERZ (陈彦赫)",
+                    "TEH YING (郑莹)",
+                    "TEO RUI YUE (张芮瑜)",
+                    "THAM MEI YEE (谭美仪)",
+                    "TUANG HUI MING (庄卉鸣)",
+                    "YONG CHARMAINE (杨媗茗)"
+                ]
+            },
+            "6S": {
+                className: "6S - 六礼 / 6 SOPAN",
+                classTeacher: "温雪芳师 VOON SAT FONG",
+                students: [
+                    "CHAI ZI EN (谢芷恩)",
+                    "CHAN CHI YEE (陈子怡)",
+                    "CHAN YONG XIAN (陈勇銜)",
+                    "CHEW KHAI HIN (庄凯轩)",
+                    "CHLOE LEUNG WAN QING (梁晼晴)",
+                    "CHONG EN TUNG (张恩彤)",
+                    "CHONG ZI JIAN (张子健)",
+                    "CHOO JUN XIAN (朱俊贤)",
+                    "GABRIEL SIM LIT HERNG (沈立恒)",
+                    "IVAN SIOW KAI FENG (萧愷鋒)",
+                    "KHOH SHU FEI (许舒翡)",
+                    "LAI JIA XUAN (赖家萱)",
+                    "LEE JEROME (李智骞)",
+                    "LEE YOONG JIAN (李勇健)",
+                    "LEE ZHI EN (李芷蒽)",
+                    "OOI WAN TENG (黄莞婷)",
+                    "PANG YI YAN (彭乙恩)",
+                    "SASHWIIN A/L MOGAN (沙士云)",
+                    "SHAYNE TEE YU XUAN (池羽轩)",
+                    "SOON HUI EN (孙慧恩)",
+                    "THAM YAN LIN (谭琰霖)",
+                    "WAN JIA JUN (尹枷竣)",
+                    "WONG ZHI LIN (黄芷琳)",
+                    "WONG ZHI SHIN (黄芷欣)"
+                ]
+            },
+            "6I": {
+                className: "6I - 六智 / 6 INTELEK",
+                classTeacher: "叶小琴师 YAP SHIAU CHENG",
+                students: [
+                    "CASSY WONG KER JING (王可晴)",
+                    "CHARLOTTE LIM JING EN (林静恩)",
+                    "CHEAH HENG KNG (谢欣芹)",
+                    "CHEN JUN JIE (曾俊榤)",
+                    "CHESTER CHONG WEI BING (张纬彬)",
+                    "CHOLE CHENG SIN YU (陈芯茹)",
+                    "CHONG JUNE KHAI (张俊凯)",
+                    "JASPER LEE JIONG HIN (李长轩)",
+                    "JOLPHIN LIM SHENG XI (林晨曦)",
+                    "KOK CHEE HONG (郭梓康)",
+                    "LEE DANSON (李德善)",
+                    "LEE HUEY YEE (吕慧仪)",
+                    "LEE JIA HUI (李珈慧)",
+                    "LIM CHIN BOON (林振文)",
+                    "LIM YU TIAN (林妤恬)",
+                    "LOO PEI YI (卢姵旖)",
+                    "PHOO EUN QI (浦恩琪)",
+                    "SHAWN WOO CHEOK HIN (吴卓轩)",
+                    "TEO YU TONG (张祤桐)",
+                    "VANNUS ONG MIN ER (王敏爾)",
+                    "WENDY ZHUO RAY YING (卓芮莹)",
+                    "WONG JING WEN (黄婧雯)",
+                    "YAP JIA YEE (叶佳仪)",
+                    "YEE JUN YUEN (余俊源)"
+                ]
+            }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set today's date
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('examDate').value = today;
+            
+            // Load saved data if exists
+            loadSavedData();
+        });
+
+        // Function to load class data
+        function loadClassData() {
+            const classCode = document.getElementById('selectClass').value;
+            if (!classCode || !classData[classCode]) {
+                alert('Sila pilih kelas yang sah.');
+                return;
+            }
+            
+            const data = classData[classCode];
+            document.getElementById('classInfo').innerHTML = 
+                `<strong>Kelas:</strong> ${data.className} | <strong>Guru Kelas:</strong> ${data.classTeacher}`;
+            
+            // Clear and fill table
+            const tableBody = document.getElementById('marksTableBody');
+            tableBody.innerHTML = '';
+            
+            data.students.forEach((student, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td style="text-align: left; padding-left: 10px;">${student}</td>
+                    <td><input type="number" class="markah-ujian" min="0" max="100" value="0" 
+                           onchange="calculateRow(this)" data-index="${index}"></td>
+                    <td><input type="text" class="grade" readonly style="font-weight: bold;"></td>
+                    <td><input type="text" class="etr" readonly></td>
+                    <td><input type="text" class="tov" readonly></td>
+                    <td><input type="text" class="otr" readonly></td>
+                    <td><input type="text" class="status" readonly style="font-size: 11px;"></td>
+                    <td><input type="text" class="note" placeholder="Catatan"></td>
+                `;
+                tableBody.appendChild(row);
+            });
+            
+            // Calculate initial statistics
+            calculateAllStatistics();
+        }
+
+        // Function to calculate for a single row
+        function calculateRow(input) {
+            const mark = parseFloat(input.value) || 0;
+            const row = input.closest('tr');
+            const targetMark = parseFloat(document.getElementById('targetMark').value) || 60;
+            
+            // Calculate grade
+            let grade = '';
+            let gradeClass = '';
+            if (mark >= 90) { grade = 'A+'; gradeClass = 'grade-Aplus'; }
+            else if (mark >= 80) { grade = 'A'; gradeClass = 'grade-A'; }
+            else if (mark >= 75) { grade = 'A-'; gradeClass = 'grade-Aminus'; }
+            else if (mark >= 70) { grade = 'B+'; gradeClass = 'grade-Bplus'; }
+            else if (mark >= 65) { grade = 'B'; gradeClass = 'grade-B'; }
+            else if (mark >= 60) { grade = 'C+'; gradeClass = 'grade-Cplus'; }
+            else if (mark >= 55) { grade = 'C'; gradeClass = 'grade-C'; }
+            else if (mark >= 50) { grade = 'C-'; gradeClass = 'grade-Cminus'; }
+            else if (mark >= 45) { grade = 'D'; gradeClass = 'grade-D'; }
+            else if (mark >= 40) { grade = 'E'; gradeClass = 'grade-E'; }
+            else { grade = 'F'; gradeClass = 'grade-F'; }
+            
+            const gradeInput = row.querySelector('.grade');
+            gradeInput.value = grade;
+            gradeInput.className = `grade ${gradeClass}`;
+            
+            // Calculate ETR (≥50)
+            const etrInput = row.querySelector('.etr');
+            const etr = mark >= 50 ? 'YA' : 'TIDAK';
+            etrInput.value = etr;
+            etrInput.className = etr === 'YA' ? 'etr etr-good' : 'etr';
+            
+            // Calculate TOV (≥Target)
+            const tovInput = row.querySelector('.tov');
+            const tov = mark >= targetMark ? 'YA' : 'TIDAK';
+            tovInput.value = tov;
+            tovInput.className = tov === 'YA' ? 'tov tov-good' : 'tov';
+            
+            // Calculate OTR (≥70)
+            const otrInput = row.querySelector('.otr');
+            const otr = mark >= 70 ? 'YA' : 'TIDAK';
+            otrInput.value = otr;
+            otrInput.className = otr === 'YA' ? 'otr otr-good' : 'otr';
+            
+            // Calculate status
+            const statusInput = row.querySelector('.status');
+            let status = '';
+            if (mark >= 70) status = 'CEMERLANG';
+            else if (mark >= 50) status = 'LULUS';
+            else status = 'GAGAL';
+            statusInput.value = status;
+            statusInput.style.color = status === 'CEMERLANG' ? '#27ae60' : 
+                                     status === 'LULUS' ? '#3498db' : '#e74c3c';
+        }
+
+        // Function to calculate all statistics
+        function calculateAllStatistics() {
+            const markInputs = document.querySelectorAll('.markah-ujian');
+            if (markInputs.length === 0) {
+                alert('Sila pilih kelas dahulu.');
+                return;
+            }
+            
+            const marks = [];
+            const grades = {
+                'A+': 0, 'A': 0, 'A-': 0, 'B+': 0, 'B': 0,
+                'C+': 0, 'C': 0, 'C-': 0, 'D': 0, 'E': 0, 'F': 0
+            };
+            
+            let etrCount = 0;
+            let tovCount = 0;
+            let otrCount = 0;
+            const targetMark = parseFloat(document.getElementById('targetMark').value) || 60;
+            
+            // Calculate for each row
+            markInputs.forEach(input => {
+                const mark = parseFloat(input.value) || 0;
+                marks.push(mark);
+                calculateRow(input);
+                
+                // Count ETR, TOV, OTR
+                if (mark >= 50) etrCount++;
+                if (mark >= targetMark) tovCount++;
+                if (mark >= 70) otrCount++;
+                
+                // Count grades
+                let grade = '';
+                if (mark >= 90) grade = 'A+';
+                else if (mark >= 80) grade = 'A';
+                else if (mark >= 75) grade = 'A-';
+                else if (mark >= 70) grade = 'B+';
+                else if (mark >= 65) grade = 'B';
+                else if (mark >= 60) grade = 'C+';
+                else if (mark >= 55) grade = 'C';
+                else if (mark >= 50) grade = 'C-';
+                else if (mark >= 45) grade = 'D';
+                else if (mark >= 40) grade = 'E';
+                else grade = 'F';
+                
+                if (grades.hasOwnProperty(grade)) {
+                    grades[grade]++;
+                }
+            });
+            
+            // Calculate statistics
+            const totalStudents = marks.length;
+            if (totalStudents === 0) return;
+            
+            const sum = marks.reduce((a, b) => a + b, 0);
+            const average = (sum / totalStudents).toFixed(2);
+            const highest = Math.max(...marks);
+            const lowest = Math.min(...marks);
+            const passed = marks.filter(mark => mark >= 50).length;
+            const passRate = ((passed / totalStudents) * 100).toFixed(2);
+            
+            const etrRate = ((etrCount / totalStudents) * 100).toFixed(2);
+            const tovRate = ((tovCount / totalStudents) * 100).toFixed(2);
+            const otrRate = ((otrCount / totalStudents) * 100).toFixed(2);
+            
+            // Update statistics display
+            document.getElementById('statTotalStudents').textContent = totalStudents;
+            document.getElementById('statAverage').textContent = average;
+            document.getElementById('statHighest').textContent = highest;
+            document.getElementById('statLowest').textContent = lowest;
+            document.getElementById('statETR').textContent = etrRate + '%';
+            document.getElementById('statTOV').textContent = tovRate + '%';
+            document.getElementById('statOTR').textContent = otrRate + '%';
+            document.getElementById('statPassRate').textContent = passRate + '%';
+            
+            // Update grade distribution
+            for (const grade in grades) {
+                const count = grades[grade];
+                const percent = totalStudents > 0 ? ((count / totalStudents) * 100).toFixed(2) : 0;
+                
+                document.getElementById(`count${grade.replace('+', 'plus').replace('-', 'minus')}`).textContent = count;
+                document.getElementById(`percent${grade.replace('+', 'plus').replace('-', 'minus')}`).textContent = percent + '%';
+            }
+        }
+
+        // Function to auto-fill test marks (for demo/testing)
+        function autoFillTestMarks() {
+            const inputs = document.querySelectorAll('.markah-ujian');
+            if (inputs.length === 0) {
+                alert('Sila pilih kelas dahulu.');
+                return;
+            }
+            
+            inputs.forEach(input => {
+                // Generate random mark between 40-95
+                const randomMark = Math.floor(Math.random() * 56) + 40;
+                input.value = randomMark;
+                calculateRow(input);
+            });
+            
+            calculateAllStatistics();
+            alert('Markah ujian telah diisi secara rawak untuk tujuan demo.');
+        }
+
+        // Function to reset marks
+        function resetMarks() {
+            if (confirm('Reset semua markah ke 0?')) {
+                const inputs = document.querySelectorAll('.markah-ujian');
+                inputs.forEach(input => {
+                    input.value = 0;
+                    calculateRow(input);
+                });
+                calculateAllStatistics();
+            }
+        }
+
+        // Function to save data
+        function saveData() {
+            const classCode = document.getElementById('selectClass').value;
+            if (!classCode) {
+                alert('Sila pilih kelas dahulu.');
+                return;
+            }
+            
+            const data = {
+                classCode: classCode,
+                teacherName: document.getElementById('teacherName').value,
+                examDate: document.getElementById('examDate').value,
+                targetMark: document.getElementById('targetMark').value,
+                marks: []
+            };
+            
+            const rows = document.querySelectorAll('#marksTableBody tr');
+            rows.forEach(row => {
+                const studentName = row.cells[1].textContent;
+                const mark = row.querySelector('.markah-ujian').value;
+                const note = row.querySelector('.note').value;
+                data.marks.push({ studentName, mark, note });
+            });
+            
+            localStorage.setItem(`bmHeadcount_${classCode}`, JSON.stringify(data));
+            alert('Data telah disimpan!');
+        }
+
+        // Function to load saved data
+        function loadSavedData() {
+            const classCode = document.getElementById('selectClass').value;
+            if (!classCode) return;
+            
+            const savedData = localStorage.getItem(`bmHeadcount_${classCode}`);
+            if (savedData) {
+                if (confirm('Muat data yang disimpan?')) {
+                    const data = JSON.parse(savedData);
+                    
+                    document.getElementById('teacherName').value = data.teacherName || '';
+                    document.getElementById('examDate').value = data.examDate || '';
+                    document.getElementById('targetMark').value = data.targetMark || 60;
+                    
+                    // Load marks
+                    if (data.marks && data.marks.length > 0) {
+                        const rows = document.querySelectorAll('#marksTableBody tr');
+                        data.marks.forEach((studentData, index) => {
+                            if (rows[index]) {
+                                rows[index].querySelector('.markah-ujian').value = studentData.mark || 0;
+                                rows[index].querySelector('.note').value = studentData.note || '';
+                            }
+                        });
+                        
+                        // Recalculate
+                        setTimeout(() => {
+                            calculateAllStatistics();
+                        }, 100);
+                    }
+                }
+            }
+        }
+
+        // Function to export to Excel
+        function exportToExcel() {
+            const classCode = document.getElementById('selectClass').value;
+            if (!classCode) {
+                alert('Sila pilih kelas dahulu.');
+                return;
+            }
+            
+            let csv = 'HEADCOUNT BAHASA MALAYSIA - AUTO CALCULATOR\n';
+            csv += `Kelas: ${classData[classCode]?.className || classCode}\n`;
+            csv += `Guru BM: ${document.getElementById('teacherName').value}\n`;
+            csv += `Tarikh: ${document.getElementById('examDate').value}\n`;
+            csv += `Target TOV: ${document.getElementById('targetMark').value}\n\n`;
+            
+            csv += 'No.,Nama Murid,Markah Ujian,Gred,ETR (≥50),TOV (≥Target),OTR (≥70),Status,Catatan\n';
+            
+            const rows = document.querySelectorAll('#marksTableBody tr');
+            rows.forEach((row, index) => {
+                const name = row.cells[1].textContent;
+                const mark = row.querySelector('.markah-ujian').value || '0';
+                const grade = row.querySelector('.grade').value || '';
+                const etr = row.querySelector('.etr').value || '';
+                const tov = row.querySelector('.tov').value || '';
+                const otr = row.querySelector('.otr').value || '';
+                const status = row.querySelector('.status').value || '';
+                const note = row.querySelector('.note').value || '';
+                
+                csv += `${index + 1},"${name}",${mark},${grade},${etr},${tov},${otr},${status},"${note}"\n`;
+            });
+            
+            // Add statistics
+            csv += '\nSTATISTIK\n';
+            csv += `Jumlah Murid,${document.getElementById('statTotalStudents').textContent}\n`;
+            csv += `Purata Markah,${document.getElementById('statAverage').textContent}\n`;
+            csv += `ETR (≥50),${document.getElementById('statETR').textContent}\n`;
+            csv += `TOV (≥Target),${document.getElementById('statTOV').textContent}\n`;
+            csv += `OTR (≥70),${document.getElementById('statOTR').textContent}\n`;
+            csv += `Peratus Lulus,${document.getElementById('statPassRate').textContent}\n`;
+            
+            // Create download link
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `Headcount_BM_${classCode}_${new Date().toISOString().slice(0,10)}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            alert('Data telah diexport ke format CSV!');
+        }
+
+        // Function to print report
+        function printReport() {
+            // Calculate statistics first
+            calculateAllStatistics();
+            
+            // Wait a moment for stats to update
+            setTimeout(() => {
+                window.print();
+            }, 100);
+        }
+
+        // Function to reset all
+        function resetAll() {
+            if (confirm('Reset semua data ke default?')) {
+                document.getElementById('selectClass').value = '';
+                document.getElementById('teacherName').value = '';
+                document.getElementById('targetMark').value = '60';
+                document.getElementById('bestAchievement').value = '';
+                document.getElementById('mainWeakness').value = '';
+                document.getElementById('intervention').value = '';
+                
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('examDate').value = today;
+                
+                document.getElementById('marksTableBody').innerHTML = '';
+                document.getElementById('classInfo').innerHTML = '';
+                
+                // Reset statistics
+                document.getElementById('statTotalStudents').textContent = '0';
+                document.getElementById('statAverage').textContent = '0.00';
+                document.getElementById('statHighest').textContent = '0';
+                document.getElementById('statLowest').textContent = '0';
+                document.getElementById('statETR').textContent = '0%';
+                document.getElementById('statTOV').textContent = '0%';
+                document.getElementById('statOTR').textContent = '0%';
+                document.getElementById('statPassRate').textContent = '0%';
+                
+                alert('Semua data telah direset!');
+            }
+        }
+
+        // Auto-load data when class changes
+        document.getElementById('selectClass').addEventListener('change', function() {
+            if (this.value) {
+                loadClassData();
+                loadSavedData();
+            }
+        });
+
+        // Auto-calculate when target mark changes
+        document.getElementById('targetMark').addEventListener('change', calculateAllStatistics);
+    </script>
+</body>
+</html>
